@@ -1,0 +1,33 @@
+# Core Data
+pandas>=2.0.0
+numpy>=1.24.0
+scikit-learn>=1.3.0
+xgboost>=2.0.0
+lightgbm>=4.0.0
+
+# Deep Learning
+torch>=2.0.0
+tensorflow>=2.13.0
+
+# Streaming
+kafka-python>=2.0.2
+pyspark>=3.4.0
+
+# Database
+sqlalchemy>=2.0.0
+
+# Alerting
+secure-smtplib
+
+# Utilities
+python-dotenv>=1.0.0
+joblib>=1.3.0
+PyYAML>=6.0
+
+# API / Serving
+fastapi>=0.100.0
+uvicorn>=0.23.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0

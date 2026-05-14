@@ -1,0 +1,89 @@
+# configs/config.yaml
+
+database:
+  path: "data/fraud_detection.db"
+  table: "transactions"
+
+data:
+  raw_path: "data/raw/financial_fraud_detection_dataset.csv"
+  processed_path: "data/processed/cleaned_transactions.csv"
+  streaming_input_dir: "data/streaming_input/"
+  test_size: 0.2
+  random_state: 42
+
+features:
+  numerical:
+    - amount
+    - time_since_last_transaction
+    - spending_deviation_score
+    - velocity_score
+    - geo_anomaly_score
+  categorical:
+    - transaction_type
+    - merchant_category
+    - location
+    - device_used
+    - payment_channel
+  target: is_fraud
+  drop_cols:
+    - transaction_id
+    - sender_account
+    - receiver_account
+    - timestamp
+    - ip_address
+    - device_hash
+    - fraud_type
+
+models:
+  saved_dir: "models_saved/"
+  logistic_regression:
+    C: 1.0
+    max_iter: 1000
+    class_weight: balanced
+  random_forest:
+    n_estimators: 200
+    max_depth: 10
+    class_weight: balanced
+    random_state: 42
+  xgboost:
+    n_estimators: 300
+    learning_rate: 0.05
+    max_depth: 6
+    scale_pos_weight: 10
+    use_label_encoder: false
+    eval_metric: logloss
+  lightgbm:
+    n_estimators: 300
+    learning_rate: 0.05
+    num_leaves: 31
+    class_weight: balanced
+  isolation_forest:
+    contamination: 0.05
+    random_state: 42
+  one_class_svm:
+    nu: 0.05
+    kernel: rbf
+    gamma: auto
+
+kafka:
+  bootstrap_servers:
+    - "localhost:9092"
+  topic: "transaction_stream"
+  group_id: "fraud_detection_group"
+
+spark:
+  app_name: "FraudDetectionSystem"
+  streaming_input: "data/streaming_input/"
+  max_files_per_trigger: 1
+
+alerting:
+  smtp_host: "smtp.gmail.com"
+  smtp_port: 587
+  sender_env_var: "ALERT_SENDER_EMAIL"
+  password_env_var: "ALERT_EMAIL_PASSWORD"
+  recipient_env_var: "ALERT_RECIPIENT_EMAIL"
+  fraud_threshold: 0.7
+
+api:
+  host: "0.0.0.0"
+  port: 8000
